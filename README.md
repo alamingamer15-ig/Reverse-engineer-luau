@@ -13,6 +13,7 @@ The skill provides a structured workflow for:
 - **Consolidating code** — collapse redundant assignments, aliases, temporary variables, and instruction chains when it is safe.
 - **Tracing data flow** — follow variables, functions, callers, mutations, return values, and side effects.
 - **Inferring semantic names** — replace meaningless identifiers with names based on demonstrated behavior, while marking uncertain names as `u_var_N` or `u_function_N`.
+- **Using the unofficial Roblox Unified Naming Convention (UNC)** — consult it as a naming reference when identifying Roblox-related APIs and terminology.
 - **Rebuilding natural Luau** — remove unnecessary VM structure and produce code that a developer can understand and maintain.
 - **Preserving behavior** — account for scopes, closures, upvalues, evaluation order, metamethods, dynamic environments, and observable errors.
 
@@ -28,7 +29,7 @@ This repository intentionally keeps the skill simple:
     └── RELS.md
 ```
 
-The complete skill is in **[`skills/RELS.md`](skills/RELS.md)**. It is a standalone instruction file; there is no separate runtime, package, or build step.
+The complete skill is in **[`skills/RELS.md`](skills/RELS.md)**. The skill itself is one Markdown file; there is no separate runtime, package, or build step.
 
 ## Using the skill
 
