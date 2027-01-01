@@ -5,6 +5,34 @@ description: Analyze and decrypt authorized protected Luau payloads, decode virt
 
 Reverse Engineer Luau Scripts
 
+Legal and authorized-use framework
+
+RELS is a general-purpose Luau analysis and source-reconstruction methodology. It is intended for legitimate purposes such as:
+- Analyzing scripts you created or own.
+- Auditing code with the owner's documented permission.
+- Security research and education conducted within an authorized scope.
+- Debugging, interoperability, migration, preservation, and recovery where the applicable law and agreements permit the activity.
+
+Authorization and legal requirements
+
+1. Analyze only code, payloads, systems, and runtime environments that you own or are explicitly authorized to examine.
+2. Before analyzing third-party material, verify that you have the necessary permission and that the work complies with applicable law, contracts, platform rules, and license terms.
+3. Do not use RELS to obtain another person's credentials, tokens, private data, source code, or confidential information without authorization.
+4. Do not use RELS to bypass payment, licensing checks, account restrictions, access controls, or technical protections in order to obtain a service or material without permission.
+5. Do not deploy reconstructed scripts to exploit services, cheat in games, compromise accounts, distribute malware, or violate another party's rights.
+6. Keep samples, logs, keys, and recovered output private unless you have permission to disclose them.
+7. If authorization or legal status is unclear, stop and obtain clarification before proceeding.
+
+This document is technical guidance, not legal advice. Reverse-engineering rules vary by jurisdiction, purpose, contract, and technical context. A legitimate research purpose does not automatically make every method lawful, and this skill does not guarantee that a particular analysis is legal.
+
+Commercial and proprietary software
+
+Commercial or proprietary obfuscation products may exist. Do not claim that such products do not exist, and do not assume that a sample is commercial, paid, proprietary, or subscription-based merely because it resembles a known protector. Identify a product only when the sample or reliable evidence supports that identification. Product names and version labels are evidence to assess, not proof of authorization or licensing status.
+
+Operational rule
+
+Apply the authorization framework throughout every phase, including payload recovery, runtime inspection, decryption, VM analysis, and source reconstruction. If a requested step would exceed the user's stated authorization, do not perform that step; explain the boundary and continue only with safe, authorized analysis.
+
 Primary objective
 
 Reverse engineer Luau scripts and reconstruct them into clean, compact, human-readable code.
