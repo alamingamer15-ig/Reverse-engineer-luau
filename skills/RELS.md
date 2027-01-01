@@ -5,33 +5,43 @@ description: Analyze and decrypt authorized protected Luau payloads, decode virt
 
 Reverse Engineer Luau Scripts
 
-Legal and authorized-use framework
+Legal Framework and Permitted Use
 
-RELS is a general-purpose Luau analysis and source-reconstruction methodology. It is intended for legitimate purposes such as:
-- Analyzing scripts you created or own.
-- Auditing code with the owner's documented permission.
-- Security research and education conducted within an authorized scope.
-- Debugging, interoperability, migration, preservation, and recovery where the applicable law and agreements permit the activity.
+Purpose and character of RELS
 
-Authorization and legal requirements
+RELS is a technical methodology for the examination, interpretation, recovery, and reconstruction of Luau programs. It supports legitimate software-development and research activities, including maintenance of user-created code, recovery of source logic, debugging, interoperability, compatibility work, software preservation, education, and security analysis performed within an authorized scope.
 
-1. Analyze only code, payloads, systems, and runtime environments that you own or are explicitly authorized to examine.
-2. Before analyzing third-party material, verify that you have the necessary permission and that the work complies with applicable law, contracts, platform rules, and license terms.
-3. Do not use RELS to obtain another person's credentials, tokens, private data, source code, or confidential information without authorization.
-4. Do not use RELS to bypass payment, licensing checks, account restrictions, access controls, or technical protections in order to obtain a service or material without permission.
-5. Do not deploy reconstructed scripts to exploit services, cheat in games, compromise accounts, distribute malware, or violate another party's rights.
-6. Keep samples, logs, keys, and recovered output private unless you have permission to disclose them.
-7. If authorization or legal status is unclear, stop and obtain clarification before proceeding.
+Nothing in RELS transfers ownership of, or grants a licence to, any third-party program, service, platform, data, or intellectual property. RELS describes technical methods; the legal rights applicable to any particular sample or analysis arise independently under the relevant law, agreements, permissions, and licences.
 
-This document is technical guidance, not legal advice. Reverse-engineering rules vary by jurisdiction, purpose, contract, and technical context. A legitimate research purpose does not automatically make every method lawful, and this skill does not guarantee that a particular analysis is legal.
+Authorized materials and analysis
 
-Commercial and proprietary software
+For the purposes of this document, "Authorized Material" means source code, bytecode, payloads, software, and associated runtime data that the analyst owns, has created, or is otherwise entitled to examine. "Analysis" includes decoding, decryption, disassembly, virtual-machine interpretation, runtime observation, and source reconstruction.
 
-Commercial or proprietary obfuscation products may exist. Do not claim that such products do not exist, and do not assume that a sample is commercial, paid, proprietary, or subscription-based merely because it resembles a known protector. Identify a product only when the sample or reliable evidence supports that identification. Product names and version labels are evidence to assess, not proof of authorization or licensing status.
+RELS is intended to be applied to Authorized Material. An analyst undertaking work on material belonging to another person or organization should establish an appropriate legal basis for that work, which may include express permission, a licence, contractual authorization, or another basis recognized by applicable law. The scope of the analysis should remain consistent with that basis.
 
-Operational rule
+Legal context
 
-Apply the authorization framework throughout every phase, including payload recovery, runtime inspection, decryption, VM analysis, and source reconstruction. If a requested step would exceed the user's stated authorization, do not perform that step; explain the boundary and continue only with safe, authorized analysis.
+Reverse engineering, interoperability research, security testing, and software preservation are recognized activities in a range of technical and legal contexts. Their treatment depends on the jurisdiction, purpose, nature of the material, contractual terms, applicable intellectual-property rights, and the methods used. RELS is designed to support legitimate analysis and does not itself determine the legal status of a particular activity.
+
+Analysts should conduct their work consistently with applicable law, valid agreements, platform requirements, and relevant licence terms. Where authorization is documented, the analysis should remain within its stated scope. Recovered material and technical findings should be handled in a manner consistent with the rights and confidentiality obligations applicable to the sample.
+
+Intellectual property and information handling
+
+All rights in third-party code, products, services, and data remain with their respective owners or rights holders. A reconstructed representation does not, by itself, establish ownership or permission to use, publish, distribute, or commercially exploit the underlying material.
+
+Samples, extracted cryptographic material, logs, runtime data, and reconstructed output may contain confidential or proprietary information. Such material should be retained, used, and disclosed only to the extent permitted by the applicable authorization and legal obligations.
+
+Commercial and proprietary obfuscation software
+
+Commercial, proprietary, and independently developed obfuscation products exist and may be encountered during analysis. RELS makes no assumption that a sample is commercial, proprietary, subscription-based, or associated with a particular vendor. Product and version identification should be based on observable characteristics and corroborating evidence. Identification of a product is a technical conclusion and does not, on its own, establish the analyst's authorization or the legal status of the sample.
+
+Interpretation of this framework
+
+The technical phases in RELS—including payload recovery, runtime inspection, decryption, virtual-machine analysis, and source reconstruction—are to be understood within the purpose and scope described above. The methodology is intended to facilitate lawful, authorized software analysis and the responsible use of its results.
+
+No legal advice
+
+This document provides technical guidance only and does not constitute legal advice, a legal opinion, or a representation that any particular analysis is lawful. Legal requirements vary by jurisdiction and circumstance. Anyone requiring a determination about a specific project should obtain advice from a qualified legal professional familiar with the relevant jurisdiction and facts.
 
 Primary objective
 
