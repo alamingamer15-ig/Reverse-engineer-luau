@@ -1,7 +1,7 @@
 ---
 
 name: Reverse Engineer Luau Scripts
-description: Reverse engineer obfuscated Luau scripts, decode virtual instructions, trace data flow, infer semantic names, and reconstruct compact, human-readable Luau.
+description: Analyze and decrypt authorized protected Luau payloads, decode virtual instructions, trace data flow, infer semantic names, and reconstruct compact, human-readable Luau.
 
 Reverse Engineer Luau Scripts
 
@@ -23,6 +23,120 @@ Core principles
 6. Prefer human readability over artificial organization.
 7. Preserve original semantics.
 8. Never invent information that cannot be established.
+
+
+Phase 0: Encrypted payload recovery (when applicable)
+
+Some protected scripts contain encrypted strings, bytecode, or payloads. Decryption must happen before the recovered instructions or source can be analyzed.
+
+This phase extracts the cryptographic inputs. It does not replace the later VM analysis or source reconstruction phases.
+
+Core principle
+
+Encrypted instructions must be transformed into an executable representation before they can be interpreted. The decryption key is not necessarily a readable string literal. Key material may be:
+
+- Embedded directly.
+- Hexadecimal-encoded.
+- Constructed through arithmetic.
+- Derived through bitwise operations.
+- Generated dynamically at runtime.
+- Retrieved from an external source.
+
+Never assume that the key is a readable string literal, and never invent missing values.
+
+1. Encoding detection
+
+Recognize hexadecimal, Base64, binary, decimal byte arrays, octal, custom alphabets, and mixed encodings. Preserve both the original representation and decoded bytes. Do not assume decoded bytes are text.
+
+2. Bitwise analysis
+
+Recognize XOR, AND, OR, NOT, left/right shifts, rotations, masks, and nested bitwise expressions.
+
+Common Luau operations include:
+
+- `bit32.bxor`
+- `bit32.band`
+- `bit32.bor`
+- `bit32.bnot`
+- `bit32.lshift`
+- `bit32.rshift`
+- `bit32.lrotate`
+- `bit32.rrotate`
+
+Trace intermediate results and data dependencies. Do not mistake an intermediate value for the final key. XOR alone does not establish that a routine is cryptographic encryption.
+
+3. Hexadecimal analysis
+
+Recognize `0x` literals, hexadecimal strings, byte arrays, hex-to-byte conversions, hexadecimal key material, and hexadecimal IVs.
+
+Keep representations distinct. For example:
+
+- Hex: `41424344`
+- Bytes: `41 42 43 44`
+- ASCII interpretation: `ABCD`
+
+Do not assume hexadecimal data represents text.
+
+4. Arithmetic and byte manipulation
+
+Trace addition, subtraction, multiplication, division, modulo, integer wrapping, signed/unsigned conversions, constant folding, byte extraction, slicing, concatenation, reordering, substitution tables, lookup tables, and endianness conversions.
+
+Relevant Luau functions include `string.byte`, `string.char`, `string.sub`, `string.gsub`, `table.concat`, and `table.insert`.
+
+5. Cryptographic analysis
+
+Identify the algorithm and mode when evidence supports it. Record relevant key length, block size, IV/nonce requirements, salt, counter values, and authentication tags. Do not identify an algorithm solely from a familiar constant or function name.
+
+6. Key derivation and data-flow tracing
+
+Trace embedded constants, derived values, intermediate buffers, multiple key components, runtime-generated material, and all dependencies. Follow values until they reach the actual cryptographic operation. Distinguish the final key from values used only to construct it.
+
+7. Runtime analysis
+
+For authorized samples, identify where decryption occurs, where key material becomes available, how the IV or nonce is constructed, where ciphertext is passed, and where decrypted data becomes available. Do not claim an extraction succeeded without evidence.
+
+Extraction output
+
+When encrypted material is present, report these primary fields:
+
+```text
+KEY:
+IV:
+ENCRYPTED_TEXT:
+```
+
+Additional metadata may include:
+
+```text
+ALGORITHM:
+MODE:
+KEY_ENCODING:
+IV_ENCODING:
+PAYLOAD_ENCODING:
+CONFIDENCE:
+```
+
+Use `UNKNOWN` for values that cannot be established. Preserve binary data and clearly distinguish raw bytes from textual representations.
+
+UNC decryption handoff
+
+For the UNC crypt API, use the universal call signature:
+
+```lua
+local key = "<extracted_key>"
+local iv = "<extracted_iv>"
+local encrypted = readfile("encrypted.txt")
+local decrypted = crypt.decrypt(encrypted, key, iv)
+writefile("file.txt", decrypted)
+```
+
+The user should copy the extracted encrypted text into their local `encrypted.txt` file. Preserve the required byte representation and encoding when transferring the payload, key, and IV. The UNC call signature is fixed; the ciphertext format and cryptographic parameters still need to match the protected script's implementation.
+
+Phase boundary
+
+The decryption stage extracts the inputs and identifies the handoff. It does not interpret VM instructions or reconstruct source code. After decryption, continue with the normal analysis phases below:
+
+Decryptor extracts. The UNC crypt implementation decrypts. The VM analyzer interprets. The reverse-engineering process reconstructs.
 
 Phase 1: Source normalization
 
